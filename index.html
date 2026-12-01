@@ -37,6 +37,13 @@
     </div>
   </div>
   <section class="card breakdown"><div class="sectionhead"><div><h2>Request ledger</h2><p class="muted">Timing under the policy selected in the inspector.</p></div></div><div class="scroll"><table><thead><tr><th>Request</th><th>Arrived</th><th>Admitted</th><th>First token</th><th>Finished</th><th>Queue ticks</th></tr></thead><tbody id="ledger"></tbody></table></div></section>
+  <section class="card breakdown" id="request-interference" aria-labelledby="interference-title"><h2 id="interference-title">Request interference</h2>
+    <p class="muted">Remove one arrival and replay the workload. Which peers receive their first token sooner, and where does the time change?</p>
+    <div class="experiment-controls"><label>Omit request<select id="omit-request"></select></label><label>Admission policy<select id="interference-policy"><option value="continuous">Continuous</option><option value="fixed">Fixed cohort</option></select></label></div>
+    <p id="peer-summary" aria-live="polite"></p>
+    <div class="scroll"><table><thead><tr><th>Peer</th><th>TTFT · with → without</th><th>Δ Queue</th><th>Δ After admission</th><th>Δ TTFT</th><th>Δ Finish</th></tr></thead><tbody id="peer-effects"></tbody></table></div>
+    <p class="foot">Deltas are replay minus original, in model ticks. Negative means earlier. Queue and after-admission deltas sum to the first-token delta. Each remaining request keeps its arrival and token counts.</p>
+  </section>
   <section class="card sweep"><h2>Parameter sweep</h2><p class="muted">Compare page sizes and execution budgets on the last applied workload. Frontier points maximize throughput and minimize P95 TTFT.</p><form id="sweep-form"><label>Token budgets<input id="budgets" value="4, 8, 12" required></label><label>Page sizes<input id="sizes" value="4, 8, 16" required></label><button class="secondary" type="submit">Run sweep →</button></form><p role="status" id="sweep-status"></p><div class="scroll" id="sweep-body"></div></section>
 </main>
 </body></html>

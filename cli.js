@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 'use strict';
 const fs = require('node:fs');
-const {compare,validate,sweep} = require('./engine.js');
+const {compare,validate,sweep,interference} = require('./engine.js');
 const {experiment,scenarios} = require('./presets.js');
 const help = `node cli.js compare <preset|experiment.json>
 node cli.js sweep <preset|experiment.json> --budgets 4,8,12 --pages 4,8,16
+node cli.js interference <preset|experiment.json> <request-id> [continuous|fixed]
 Presets: burst, pressure, staggered. JSON is written to stdout.`;
 function readExperiment(source) {
   if (Object.hasOwn(scenarios,source)) return experiment(source);
@@ -17,6 +18,8 @@ function main(args) {
   const input=validate(readExperiment(source));
   let result;
   if (command==='compare' && !options.length) result=compare(input);
+  else if (command==='interference' && (options.length===1 || options.length===2))
+    result=interference(input,options[0],options[1]);
   else if (command==='sweep') {
     const flags=new Map();
     for (let i=0;i<options.length;i+=2) {

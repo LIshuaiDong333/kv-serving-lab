@@ -47,3 +47,7 @@ header { background: var(--book-ink); border-bottom: 2px solid #b07b56; }
 .card h2, .plotcard h2 { font: 400 1.58rem/1.2 var(--book-serif); letter-spacing: -.025em; }
 .settings { background: #f0efe4; }
 .primary { background: var(--book-ink); border-color: var(--book-ink); }
+.experiment-controls {display:flex; flex-wrap:wrap; gap:12px 24px; margin-block:16px}
+.experiment-controls label {display:grid; gap:4px}
+#request-interference {border-top:3px solid var(--book-copper); scroll-margin-top:12px}
+#peer-summary {color:var(--book-ink); font-weight:600}

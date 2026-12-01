@@ -194,5 +194,23 @@
     const experiment=validate(input);
     return {schemaVersion:1,experiment,runs:policies.map(p=>simulate(experiment,p))};
   }
-  return { defaults, validate, simulate, compare, sweep, pareto };
+
+  // Replay the exact arrival stream minus one request. Compare only survivors.
+  function interference(input, omittedId, policy = 'continuous') {
+    const experiment = validate(input);
+    const kept = experiment.requests.filter(r => r.id !== omittedId);
+    if (kept.length === experiment.requests.length) throw new Error('Unknown request: ' + omittedId);
+    const baseline = simulate(experiment, policy, false);
+    const reduced = kept.length ? simulate({...experiment, requests: kept}, policy, false).requests : [];
+    const peers = new Map(reduced.map(r => [r.id, r]));
+    const rows = baseline.requests.filter(r => r.id !== omittedId).map(r => {
+      const other = peers.get(r.id);
+      const queueChange = other.queueTicks - r.queueTicks;
+      const ttftChange = other.ttft - r.ttft;
+      return {id:r.id, originalTTFT:r.ttft, replayTTFT:other.ttft, ttftChange, queueChange,
+        afterAdmissionChange:ttftChange-queueChange, finishChange:other.completed-r.completed};
+    });
+    return {policy, omittedId, rows};
+  }
+  return { defaults, validate, simulate, compare, sweep, pareto, interference };
 });

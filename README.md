@@ -8,6 +8,16 @@ A reproducible, discrete-event workbench for LLM serving. Replay the same arriva
 
 ## Run an experiment
 
+### Request interference · project-original extension
+
+[Open the leave-one-out replay](https://lishuaidong333.github.io/kv-serving-lab/#request-interference). Select an arrival to omit. Both simulations use the same policy, device settings, and surviving requests. Each peer's change in first-token latency is split into time queued and time from admission to the first emitted token. Finish time is measured separately. Workload volume changes when a request is removed, so this measures its marginal effect on these peers under the modeled scheduler.
+
+Try **Memory pressure**, **Continuous**, omit **A**. D gets its first token at 9 ticks after arrival instead of 26: it saves 20 ticks in the queue and spends 3 more after admission. B gets its first token 2 ticks later. Removing work can alter the composition and duration of subsequent batches. Inspect the per-peer results from the CLI:
+
+```sh
+node cli.js interference pressure A continuous
+```
+
 Open `index.html` in a browser or run the CLI with Node.js 18+. The simulator has zero package dependencies. The **Memory pressure** preset shows requests waiting for KV credits while physical pages are still free. Use the slider to inspect the waiting request and switch policies to trace its admission.
 
 ```sh

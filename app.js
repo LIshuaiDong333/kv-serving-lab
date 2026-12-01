@@ -5,6 +5,7 @@ const {compare,sweep} = ServingLab;
 const names = {continuous:'Continuous',fixed:'Fixed cohort'};
 const keys = Object.keys(ServingLab.defaults);
 let report, grid, run;
+let replay;
 let selectionVersion=0, displayedWorkload='burst';
 function element(tag,value,cls) {
   const el=document.createElement(tag);
@@ -81,7 +82,28 @@ function selectPolicy() {
   byId('step').value=Math.min(Math.floor(run.events.length/3),run.events.length-1);
   const ledger=byId('ledger');ledger.replaceChildren();
   run.requests.forEach(r=>fillRow(ledger,[r.id,r.arrival,r.admitted,r.emitted[0],r.completed,r.queueTicks]));
+  const omitted=byId('omit-request'), previous=omitted.value;
+  omitted.replaceChildren(...run.requests.map(r=>new Option(r.id,r.id)));
+  if (run.requests.some(r=>r.id===previous)) omitted.value=previous;
+  renderInterference();
   inspect();
+}
+function renderInterference() {
+  const policySelect=byId('interference-policy');
+  policySelect.value=run.policy;
+  replay=ServingLab.interference(report.experiment,byId('omit-request').value,run.policy);
+  const tbody=byId('peer-effects');
+  tbody.replaceChildren();
+  const signed=value=>value>0?'+'+value:String(value);
+  let earlier=0,later=0;
+  for(const row of replay.rows) {
+    earlier+=Number(row.ttftChange<0);later+=Number(row.ttftChange>0);
+    fillRow(tbody,[row.id,row.originalTTFT+' → '+row.replayTTFT,signed(row.queueChange),
+      signed(row.afterAdmissionChange),signed(row.ttftChange),signed(row.finishChange)]);
+  }
+  byId('peer-summary').textContent=replay.rows.length
+    ? earlier+' peers receive their first token earlier · '+later+' later · '+(replay.rows.length-earlier-later)+' unchanged.'
+    : 'The selected request is alone. There are no peers to compare.';
 }
 function drawChart() {
   if(!run) return;
@@ -161,10 +183,15 @@ byId('configure').addEventListener('input',e=>{
   message('status','Pending changes · apply to update results.');
 });
 byId('policy').addEventListener('change',selectPolicy);
+byId('omit-request').addEventListener('change',renderInterference);
+byId('interference-policy').addEventListener('change',event=>{
+  byId('policy').value=event.target.value;
+  selectPolicy();
+});
 byId('step').addEventListener('input',inspect);
 byId('sweep-form').addEventListener('submit',simulateSweep);
 byId('download').addEventListener('click',()=>{
-  const url=URL.createObjectURL(new Blob([JSON.stringify({...report,sweep:grid},null,2)],{type:'application/json'}));
+  const url=URL.createObjectURL(new Blob([JSON.stringify({...report,sweep:grid,interference:replay},null,2)],{type:'application/json'}));
   const link=element('a');link.href=url;link.download='kv-serving-report.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 });
 new ResizeObserver(drawChart).observe(byId('chart'));
