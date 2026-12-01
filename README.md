@@ -2,7 +2,7 @@
 
 A reproducible, discrete-event workbench for LLM serving. Replay the same arrivals under fixed-cohort and iteration-level admission, trace KV page ownership and sweep latency–throughput tradeoffs. The browser and Node CLI execute the same deterministic engine.
 
-[Open the interactive lab](https://lishuaidong333.github.io/kv-serving-lab/)
+[Open the interactive lab](https://lishuaidong333.github.io/kv-serving-lab/) · [Project index](https://github.com/LIshuaiDong333)
 
 ![Chat burst experiment showing both admission policies, a KV residency plot and an inspected mixed prefill/decode iteration.](preview.png)
 

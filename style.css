@@ -6,3 +6,44 @@
 .plotcard{color:#eef7f4;background:#142935;border:1px solid #1a333b;border-radius:11px;padding:21px 24px}.charthead p,.axis,.stephead,.plotcard small{color:#bbcccd}.charthead p{font-size:13px;margin:4px 0 0}.charthead select{color:#e2f4ea;border-color:#506c72;background:#213b46;width:auto}.plotcard canvas{display:block;width:100%;height:135px;margin-top:11px}.axis,.stephead{display:flex;align-items:center;justify-content:space-between;font:12px Consolas,monospace}.axis{margin-top:4px}.stephead{border-top:1px solid #3f5660;padding-top:14px;margin:15px 0 4px}.stephead b{font:600 14px "Segoe UI",sans-serif;color:#e6eeeb}input[type=range]{padding:0;accent-color:var(--bright);cursor:pointer}.evt{display:flex;gap:7px;flex-wrap:wrap;margin:9px 0 7px}.chip{display:inline-block;padding:3px 7px;font:12px Consolas,monospace;background:#214a46;color:#aaf5db;border-radius:3px}.chip.decode{background:#3c3658;color:#ddd0ff}.plotcard small{display:block;line-height:1.55}.breakdown,.sweep{margin-top:17px}.breakdown{padding-bottom:16px}.sweep{margin-bottom:36px}.sweep form{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px}.sweep form input{width:150px}.frontier{color:#006456;font-weight:bold}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(max-width:800px){.workspace{grid-template-columns:225px minmax(0,1fr)}.card,.plotcard{padding:15px}.hero{padding:25px 0}.hero p{font-size:14px}.score td:not(:first-child){font-size:14px}.hero .secondary{flex:none}}@media(max-width:670px){.workspace{display:flex;flex-direction:column}.output,.settings{width:100%}.hero{align-items:flex-start;flex-direction:column;gap:12px}.fields{grid-template-columns:repeat(3,minmax(0,1fr))}.note{min-height:0}.charthead{gap:4px}.sweep form input{width:115px}.wrap{width:94%}.charthead select{max-width:113px}}
 .output{grid-template-columns:minmax(0,1fr)}
+
+/* Type, navigation and rules shared by the research collection. */
+:root {
+  --book-ink: #193d32;
+  --book-copper: #8e4b2b;
+  --book-paper: #f7f4eb;
+  --book-card: #fffdf7;
+  --book-line: #c9c7b7;
+  --book-serif: "Baskervville", "Baskerville Old Face", Georgia, "Songti SC", SimSun, serif;
+  background: var(--book-paper);
+  color: var(--book-ink);
+}
+.index-links {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 0 12px;
+  border-bottom: 1px solid var(--book-line);
+  color: #546259;
+  font: 500 0.79rem/1.5 "DM Sans", "Segoe UI", system-ui, sans-serif;
+}
+.index-links a { color: inherit; text-decoration: none; }
+.index-links a:hover { color: var(--book-copper); text-decoration: underline; text-underline-offset: 4px; }
+.index-links a:focus-visible { outline: 2px solid var(--book-copper); outline-offset: 4px; }
+.index-links a:last-child { text-align: right; }
+::selection { background: #d6dfcf; color: #15382d; }
+
+header { background: var(--book-ink); border-bottom: 2px solid #b07b56; }
+.brand { font: 400 1.4rem/1.15 var(--book-serif); letter-spacing: -.02em; }
+.glyph i { background: #a4c2a6; }
+.glyph i:last-child { background: #e5bd94; }
+.hero { padding-block: clamp(24px, 4vw, 44px) 28px; }
+.hero h1 { font: 400 clamp(3rem, 5.8vw, 5.4rem)/1.03 var(--book-serif); letter-spacing: -.053em; }
+.hero h1 span { color: var(--book-copper); }
+.card, .plotcard { border-radius: 3px; }
+.card { background: var(--book-card); border-color: var(--book-line); }
+.score { border-top: 3px solid var(--book-ink); }
+.card h2, .plotcard h2 { font: 400 1.58rem/1.2 var(--book-serif); letter-spacing: -.025em; }
+.settings { background: #f0efe4; }
+.primary { background: var(--book-ink); border-color: var(--book-ink); }

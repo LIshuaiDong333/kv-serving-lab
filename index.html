@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#111d28"><title>KV Serving Lab · Inference scheduling workbench</title>
+  <meta name="theme-color" content="#193d32"><title>KV Serving Lab · Inference scheduling workbench</title>
   <meta name="description" content="Compare admission policies, inspect KV page allocation and explore latency–throughput tradeoffs on a shared workload.">
   <link rel="stylesheet" href="style.css">
   <script defer src="engine.js"></script><script defer src="presets.js"></script><script defer src="app.js"></script>
@@ -10,6 +10,7 @@
 <body>
 <header><div class="wrap mast"><a class="brand" href="./index.html"><span class="glyph" aria-hidden="true"><i></i><i></i><i></i></span>KV Serving Lab</a><a class="docs" href="https://github.com/LIshuaiDong333/kv-serving-lab#model">Model notes ↗</a></div></header>
 <main class="wrap">
+  <div class="index-links"><a href="https://github.com/LIshuaiDong333">&larr; Lishuai Dong</a><a href="https://lishuaidong333.github.io/runqueue-studio/">CPU scheduling &nearr;</a></div>
   <div class="hero"><div><h1>Inference scheduling lab<span>.</span></h1><p>Run the same arrivals through two serving policies. Inspect where KV memory and token budgets introduce delays.</p></div><button class="secondary" id="download">Export report ↓</button></div>
   <div class="workspace">
     <aside class="card settings"><h2>Experiment</h2><p class="muted">Configure the workload and device budget.</p>
