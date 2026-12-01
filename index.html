@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111d28"><title>KV Serving Lab · Inference scheduling workbench</title>
+  <meta name="description" content="Compare admission policies, inspect KV page allocation and explore latency–throughput tradeoffs on a shared workload.">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="engine.js"></script><script defer src="presets.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap mast"><a class="brand" href="./index.html"><span class="glyph" aria-hidden="true"><i></i><i></i><i></i></span>KV Serving Lab</a><a class="docs" href="https://github.com/LIshuaiDong333/kv-serving-lab#model">Model notes ↗</a></div></header>
+<main class="wrap">
+  <div class="hero"><div><h1>Inference scheduling lab<span>.</span></h1><p>Run the same arrivals through two serving policies. Inspect where KV memory and token budgets introduce delays.</p></div><button class="secondary" id="download">Export report ↓</button></div>
+  <div class="workspace">
+    <aside class="card settings"><h2>Experiment</h2><p class="muted">Configure the workload and device budget.</p>
+      <form id="configure"><label>Workload<select id="preset"><option value="burst">Chat burst</option><option value="pressure">Memory pressure</option><option value="staggered">Long prefills</option><option value="azure">Azure · public trace</option><option value="custom" disabled>Custom workload</option></select></label><p class="note" id="description"></p>
+        <div class="fields">
+          <label>Tokens / iteration<input id="tokenBudget" type="number" required min="1" max="512"></label>
+          <label>Prefill chunk<input id="chunkSize" type="number" required min="1" max="512"></label>
+          <label>Tokens / page<input id="pageSize" type="number" required min="1" max="128"></label>
+          <label>KV token slots<input id="capacityTokens" type="number" required min="1" max="4096"></label>
+          <label>Tokens / tick<input id="tokenLanes" type="number" required min="1" max="512"></label>
+          <label>Active limit<input id="maxActive" type="number" required min="1" max="64"></label>
+        </div>
+        <details id="custom"><summary>Edit or import a trace</summary><p class="note">Download the <a href="examples/azure/input.json" download>Azure workload sample</a>, then load it here to simulate public request lengths.</p><label>Import experiment JSON<input id="import" type="file" accept=".json,application/json"></label><label class="small" for="trace">JSON array · id, arrival, prompt, output</label><textarea id="trace" spellcheck="false" rows="8" maxlength="36000"></textarea></details>
+        <button class="primary" type="submit">Compare policies →</button>
+        <div class="feedback" role="status" id="status"></div>
+      </form>
+    </aside>
+    <div class="output"><section class="card score"><h2>Policy comparison</h2><div class="scroll"><table><thead><tr><th>Admission policy</th><th>P95 TTFT</th><th>P95 ITL</th><th>Output / tick</th><th>Peak KV</th></tr></thead><tbody id="metrics"></tbody></table></div>
+      <p class="foot">TTFT measures arrival to first token. ITL pools gaps between successive output tokens. All times are model ticks.</p></section>
+      <section class="plotcard"><div class="charthead"><div><h2>KV residency</h2><p>Physical pages in use during each iteration</p></div><label class="sr" for="policy">Inspect policy</label><select id="policy"><option value="continuous">Continuous</option><option value="fixed">Fixed cohort</option></select></div>
+        <canvas id="chart" height="155" aria-label="KV residency chart. Use the event slider below to read exact counts."></canvas><div class="axis"><span id="start-tick"></span><span>Simulation time →</span><span id="end-tick"></span></div>
+        <label for="step" class="stephead"><b>Event inspector</b><output id="tick"></output></label><input type="range" id="step" min="0" value="0" step="1"><div id="event" aria-live="polite"></div>
+      </section>
+    </div>
+  </div>
+  <section class="card breakdown"><div class="sectionhead"><div><h2>Request ledger</h2><p class="muted">Timing under the policy selected in the inspector.</p></div></div><div class="scroll"><table><thead><tr><th>Request</th><th>Arrived</th><th>Admitted</th><th>First token</th><th>Finished</th><th>Queue ticks</th></tr></thead><tbody id="ledger"></tbody></table></div></section>
+  <section class="card sweep"><h2>Parameter sweep</h2><p class="muted">Compare page sizes and execution budgets on the last applied workload. Frontier points maximize throughput and minimize P95 TTFT.</p><form id="sweep-form"><label>Token budgets<input id="budgets" value="4, 8, 12" required></label><label>Page sizes<input id="sizes" value="4, 8, 16" required></label><button class="secondary" type="submit">Run sweep →</button></form><p role="status" id="sweep-status"></p><div class="scroll" id="sweep-body"></div></section>
+</main>
+</body></html>

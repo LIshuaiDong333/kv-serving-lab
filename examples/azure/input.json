@@ -1,0 +1,60 @@
+{
+  "config": {
+    "tokenBudget": 64,
+    "pageSize": 16,
+    "capacityTokens": 4096,
+    "chunkSize": 32,
+    "maxActive": 8,
+    "tokenLanes": 16
+  },
+  "requests": [
+    {
+      "id": "row-52",
+      "arrival": 0,
+      "prompt": 74,
+      "output": 14
+    },
+    {
+      "id": "row-53",
+      "arrival": 60,
+      "prompt": 771,
+      "output": 142
+    },
+    {
+      "id": "row-54",
+      "arrival": 64,
+      "prompt": 76,
+      "output": 18
+    },
+    {
+      "id": "row-55",
+      "arrival": 111,
+      "prompt": 75,
+      "output": 16
+    },
+    {
+      "id": "row-56",
+      "arrival": 130,
+      "prompt": 527,
+      "output": 27
+    },
+    {
+      "id": "row-57",
+      "arrival": 143,
+      "prompt": 2024,
+      "output": 97
+    },
+    {
+      "id": "row-58",
+      "arrival": 190,
+      "prompt": 197,
+      "output": 7
+    },
+    {
+      "id": "row-59",
+      "arrival": 191,
+      "prompt": 109,
+      "output": 12
+    }
+  ]
+}

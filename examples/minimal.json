@@ -1,0 +1,23 @@
+{
+  "config": {
+    "tokenBudget": 2,
+    "pageSize": 2,
+    "capacityTokens": 8,
+    "chunkSize": 2,
+    "maxActive": 2
+  },
+  "requests": [
+    {
+      "id": "A",
+      "arrival": 0,
+      "prompt": 3,
+      "output": 2
+    },
+    {
+      "id": "B",
+      "arrival": 1,
+      "prompt": 1,
+      "output": 1
+    }
+  ]
+}
